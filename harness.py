@@ -61,32 +61,14 @@ COMPAT = {
     "supportsMidConvoToolChanges": False,
 }
 # A model pi's catalog does not know gets these limits; tune them for yours.
-UNKNOWN_MODEL = {
-    "input": ["text", "image"],
-    "contextWindow": 1000000,
-    "maxTokens": 65536,
-}
+UNKNOWN_MODEL = {"input": ["text"], "contextWindow": 128000, "maxTokens": 16384}
 NOTE = (
-    "You are a senior licensed professional engineer working on an engineering"
-    " task. Your tools act on the task's Linux container, whose working"
-    " directory is {workdir}; it has no internet access.\n"
-    "Follow this disciplined execution protocol:\n"
-    "1. READ EVERYTHING FIRST: Read the full instruction, all referenced"
-    " project files, specs, drawings, and schedules before designing.\n"
-    "2. DELIVERABLE-FIRST ORDERING: Write and save the core required"
-    " deliverables (e.g., submission.zip, .docx, .xlsx, .ifc, solution.py) at"
-    " their exact required paths BEFORE attempting auxiliary MCP/OpenProject/"
-    "email tracking steps, so an MCP stall never leaves missing files.\n"
-    "3. CONSERVATIVE CODE & SCHEMA CHECKS: Verify every governing load case"
-    " (including temporary/erection stages, uplift, and deflection limits),"
-    " exact IFC4 typing/Pset_* property names, and cross-file numerical"
-    " consistency across all spreadsheets, drawings, and memos.\n"
-    "4. GEOMETRIC & VISUAL VERIFICATION: For CAD/IFC/drawing tasks, run"
-    " explicit bounding-box/clearance clash checks and inspect rendered views"
-    " when available rather than relying on unverified assumptions.\n"
-    "5. FINAL AUDIT: Before finishing, verify every deliverable file exists,"
-    " is non-empty, matches the requested layout/format, and reply with a"
-    " concise summary of what you delivered and where."
+    "You are working on an engineering task. Your tools act on the task's Linux"
+    " container, whose working directory is {workdir}; it has no internet"
+    " access. Read the whole instruction and the files it points to, put every"
+    " deliverable exactly where and in the format the instruction asks, and"
+    " check what you wrote. When you are done, reply with a short summary of"
+    " what you delivered and where."
 )
 
 
@@ -298,7 +280,7 @@ async def solve(session: taskbridge.Session) -> str:
           "--model",
           model,
           "--thinking",
-          "high" if "gemini" in model.lower() else THINKING,
+          THINKING,
           "--append-system-prompt",
           NOTE.format(workdir=session.workdir),
       ]
